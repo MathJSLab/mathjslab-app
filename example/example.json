@@ -6234,6 +6234,19 @@
                             "pt": "Abrir “Forças e a segunda lei de Newton” do mathjslab-markdown."
                         }
                     },
+                    "curvas-cientificas": {
+                        "file": "curvas-cientificas.m",
+                        "caption": {
+                            "en": "Scientific curves with opposed axes",
+                            "es": "Curvas científicas con ejes contrapuestos",
+                            "pt": "Curvas científicas com eixos contrapostos"
+                        },
+                        "description": {
+                            "en": "Open “Scientific curves with opposed axes” from mathjslab-markdown.",
+                            "es": "Abrir «Curvas científicas con ejes contrapuestos» de mathjslab-markdown.",
+                            "pt": "Abrir “Curvas científicas com eixos contrapostos” do mathjslab-markdown."
+                        }
+                    },
                     "comparacao-de-medicoes": {
                         "file": "comparacao-de-medicoes.m",
                         "caption": {
@@ -6801,6 +6814,19 @@
                             "en": "Open “Digital timing diagrams” from mathjslab-markdown.",
                             "es": "Abrir «Diagramas temporales digitales» de mathjslab-markdown.",
                             "pt": "Abrir “Diagramas temporais digitais” do mathjslab-markdown."
+                        }
+                    },
+                    "tensao-vega": {
+                        "file": "tensao-vega.m",
+                        "caption": {
+                            "en": "Measured voltage with Vega",
+                            "es": "Tensión medida con Vega",
+                            "pt": "Tensão medida com Vega"
+                        },
+                        "description": {
+                            "en": "Open “Measured voltage with Vega” from mathjslab-markdown.",
+                            "es": "Abrir «Tensión medida con Vega» de mathjslab-markdown.",
+                            "pt": "Abrir “Tensão medida com Vega” do mathjslab-markdown."
                         }
                     },
                     "filtro-rc": {

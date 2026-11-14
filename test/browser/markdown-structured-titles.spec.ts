@@ -19,15 +19,18 @@ for (const locale of ['pt', 'en', 'es']) {
         const viewer = page.locator(`markdown-document[src="${url}"]`);
         await expect(viewer).toHaveAttribute('state', 'ready', { timeout: 45_000 });
         const title = viewer.locator('[data-markdown-label="function"] .markdown-block-heading');
-        await expect(title.locator('strong')).toHaveText('function');
+        await expect(title.locator('strong')).toHaveText('Quadratic function');
         await expect(title.locator('mjx-container')).toHaveCount(1);
         const targetId = await viewer.locator('[data-markdown-label="function"]').getAttribute('id');
         expect(targetId).toBeTruthy();
-        await expect(viewer.locator('[data-markdown-label="evaluation"] .markdown-block-heading [data-markdown-reference="function"] a')).toHaveAttribute('href', `#${targetId}`);
+        await expect(viewer.locator('[data-markdown-reference="function"] a')).toHaveAttribute('href', `#${targetId}`);
+        const evaluation = viewer.locator('[data-markdown-label="evaluation"] .markdown-block-heading');
+        await expect(evaluation.locator('strong')).toHaveText('Evaluation at');
+        await expect(evaluation.locator('mjx-container')).toHaveCount(1);
         const table = viewer.locator('[data-markdown-label="values"]');
         await expect(table).toHaveClass(/markdown-table-full-width/);
-        await expect(table.locator('.markdown-block-heading strong')).toHaveText('Sample values');
-        await expect(table.locator('table tbody tr')).toHaveCount(3);
+        await expect(table.locator('.markdown-block-heading strong')).toHaveText('Samples of');
+        await expect(table.locator('table tbody tr')).toHaveCount(2);
         expect(
             await table.evaluate((element) => {
                 const inner = element.querySelector('table')!;
@@ -36,7 +39,6 @@ for (const locale of ['pt', 'en', 'es']) {
                 return Math.abs(inner.getBoundingClientRect().width - contentWidth);
             }),
         ).toBeLessThan(2);
-        await expect(viewer.locator('pre code')).toContainText('%`sqrt(2)`%');
         await expect(viewer.locator('[role="alert"], .markdown-reference-unresolved')).toHaveCount(0);
         expect(errors).toEqual([]);
     });

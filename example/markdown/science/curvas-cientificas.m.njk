@@ -1,0 +1,21 @@
+---json
+{
+    "markdownDocument": "curvas-cientificas.md",
+    "comments": {
+        "title": {
+            "en": "Scientific curves with opposed axes",
+            "es": "Curvas científicas con ejes contrapuestos",
+            "pt": "Curvas científicas com eixos contrapostos"
+        },
+        "goal": {
+            "en": "Open “Scientific curves with opposed axes” from mathjslab-markdown.",
+            "es": "Abrir «Curvas científicas con ejes contrapuestos» de mathjslab-markdown.",
+            "pt": "Abrir “Curvas científicas com eixos contrapostos” do mathjslab-markdown."
+        }
+    }
+}
+---
+% {{ comments.title[lang] }}
+% {{ comments.goal[lang] }}
+clear
+markdown("https://raw.githubusercontent.com/MathJSLab/mathjslab-markdown/refs/heads/main/example/{{ lang }}/curvas-cientificas.md")

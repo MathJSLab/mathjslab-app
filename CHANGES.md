@@ -5,6 +5,15 @@ project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## 1.25.0
+
+- Update to mathjslab-markdown 0.11.0, which adds Vega JSON fences,
+  standalone SVG exports for supported diagrams and charts, and browser PNG
+  conversion for supported SVG exports.
+- Add localized catalogue entries for the new Vega and Vega-Lite recipes.
+- Refresh Marked to 18.2.0, Plotly.js to 4.3.0, and build and test
+  dependencies. Update the dependency lockfile.
+
 ## 1.24.0
 
 - Make the prompt timeout preservation check deterministic: wait for completed

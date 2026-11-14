@@ -1,0 +1,21 @@
+---json
+{
+    "markdownDocument": "tensao-vega.md",
+    "comments": {
+        "title": {
+            "en": "Measured voltage with Vega",
+            "es": "Tensión medida con Vega",
+            "pt": "Tensão medida com Vega"
+        },
+        "goal": {
+            "en": "Open “Measured voltage with Vega” from mathjslab-markdown.",
+            "es": "Abrir «Tensión medida con Vega» de mathjslab-markdown.",
+            "pt": "Abrir “Tensão medida com Vega” do mathjslab-markdown."
+        }
+    }
+}
+---
+% {{ comments.title[lang] }}
+% {{ comments.goal[lang] }}
+clear
+markdown("https://raw.githubusercontent.com/MathJSLab/mathjslab-markdown/refs/heads/main/example/{{ lang }}/tensao-vega.md")
