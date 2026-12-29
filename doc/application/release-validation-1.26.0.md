@@ -17,10 +17,10 @@ fingerprint `e10de6988e8208f8b289d2b0c1aaa2e6ff9ca649c3dbb4693a6693bd738a3955`.
 
 ## Exact public inputs and isolation
 
-The app is `1.26.0`, with public declarations `mathjslab: ^3.0.0` and
-`mathjslab-markdown: ^0.13.1`. The working manifest and lock were copied **byte
-for byte**, with no substitutions, dependency updates, lock regeneration or
-sibling links. The frozen lock SHA-256 is
+At this gate the app was `1.26.0`, with public declarations `mathjslab: ^3.0.0`
+and `mathjslab-markdown: ^0.13.1`. The working manifest and lock were copied
+**byte for byte**, with no substitutions, dependency updates, lock regeneration
+or sibling links. The frozen lock SHA-256 is
 `5d1ef48277bc0990b5ca24d7e80d0f588a5cf4ba41f5697c0542296e6943ee74`; the
 candidate script SHA-256 remains
 `f0647e93e3cb451ebef657c07733d3d5d39f086e8b9c41d06b2b0c63bdd73ce9`.
@@ -158,9 +158,10 @@ The final diff review found no runtime, test or dependency blockers. It
 corrected current instructions in the three READMEs, marked the migration's
 older archive/link checkpoints as historical, aligned the sanitizer guidance
 with public Markdown 0.13.1 and clarified the release notes and handoff. The
-runtime sources, build configuration, tests, manifest and lock are unchanged
-from this successful candidate; no full candidate rerun is claimed for those
-documentation-only edits.
+runtime sources, build configuration, tests, manifest and lock were unchanged
+at that review; no full candidate rerun is claimed for those documentation-only
+edits. The later CI toolchain correction below changes automation and root
+engine metadata while retaining the complete resolved package graph.
 
 The user subsequently authorized the app commit and push to
 `MathJSLab/mathjslab-app` on `main`, including its existing integrations. The
@@ -170,3 +171,35 @@ source handoff, hosting requirements, any separate npm publication, release tag
 and manual site deployment are described in
 [release preparation](release-preparation-1.26.0.md). The sibling repositories
 and preserved artifacts remain protected during this GitHub publication.
+
+## CI toolchain follow-up
+
+The first published commit, `83f40f4`, reached GitHub successfully. Its
+[initial Actions run](https://github.com/MathJSLab/mathjslab-app/actions/runs/52577310353)
+failed during `npm ci --ignore-scripts`, before any application tests. The
+runner used Node 22.23.5/npm 10.9.9 and reported `EUSAGE` for old glob 13/10
+and minimatch 10/9 resolutions absent from the corrected lock. That older npm
+override matcher does not reproduce the dependency selection validated by npm
+12.2.0. The failure is not a passed remote gate or an application assertion
+failure; its logs are preserved in the release-review evidence.
+
+GitHub Actions and CircleCI now install npm 12.2.0 explicitly before `npm ci`
+and use Node 26.12.1. The published `cimg/node:26.12.1` image was verified in
+the registry. Netlify receives only `NODE_VERSION` and `NPM_VERSION` pins in
+`netlify.toml`; its existing build command and output selection are not
+replaced. These are the supported
+[Netlify dependency variables](https://docs.netlify.com/build/configure-builds/manage-dependencies/).
+
+The current host requirements are Node `^24.15.0 || >=26` and npm `>=12.2.0`.
+The Node floor satisfies npm 12.2.0 and the renderer dependency requiring Node
+24+. Manifest and root lock engine fields changed; all **1,252 nonroot lock
+records, concrete versions, integrities and dependency edges are unchanged**,
+including the 257 production records. No security override was removed and no
+package downgrade or dependency update was applied. Runtime sources, tests and
+the three production bundle configurations remain identical to the original
+eight-step candidate.
+
+The follow-up installation/configuration checks and remote CI outcomes are
+recorded separately under `test-results/release-review-1.26.0-2QqfKa/`; they do
+not relabel the original candidate as a fresh full run. The revised Node
+minimum and live OSM opt-in remain unexecuted coverage limits.

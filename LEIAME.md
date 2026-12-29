@@ -101,11 +101,12 @@ os checkpoints anteriores com artefatos locais. Consulte o
 inglês) para as pendências. `npm run verify:publication:config` confere
 metadados e dependências sem instalar, compilar ou publicar.
 
-Utilize uma versão compatível do Node.js e o npm. `npm run update` atualiza as
-faixas de dependências, instala os pacotes, sincroniza os recursos
-compartilhados da organização e prepara as ferramentas de build. Para instalar
-as versões já registradas no lockfile, use `npm ci`; isso não substitui a
-preparação dos recursos da organização.
+Utilize Node.js 24.15+ na linha 24.x ou Node.js 26+, com npm 12.2.0+. Os builds
+automatizados fixam Node.js 26.12.1 e npm 12.2.0, conforme a validação.
+`npm run update` atualiza as faixas de dependências, instala os pacotes,
+sincroniza os recursos compartilhados da organização e prepara as ferramentas
+de build. Para instalar as versões já registradas no lockfile, use `npm ci`;
+isso não substitui a preparação dos recursos da organização.
 
 Inspecione os scripts e o manifesto de cópia antes de sincronizar: recursos
 compartilhados podem ser substituídos. Execute atualizações de dependências e

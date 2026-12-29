@@ -189,8 +189,8 @@
         "@parcel/watcher": true
     },
     "engines": {
-        "node": "^22.18.0 || >=24",
-        "npm": ">=10"
+        "node": "^24.15.0 || >=26",
+        "npm": ">=12.2.0"
     },
     "overrides": {
         "netlistsvg": {

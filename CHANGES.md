@@ -7,6 +7,11 @@ project adheres to [Semantic Versioning](http://semver.org/).
 
 ## 1.26.0
 
+- Pin the validated Node 26.12.1/npm 12.2.0 toolchain in GitHub Actions,
+  CircleCI and Netlify. Require npm 12.2.0+ and Node 24.15+ in the 24.x line or
+  Node 26+; older npm override matching rejects the corrected development lock.
+  Preserve the resolved dependency graph and integrity values.
+
 - Resolve development audit findings in file matching, Jest HTML parsing and
   Webpack error formatting with scoped dependency overrides and positive
   compatibility regressions. Keep the production dependency graph unchanged.

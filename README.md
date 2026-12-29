@@ -88,7 +88,9 @@ To contribute to this project see our
 
 ## Development and validation
 
-Use Node.js 22.18.x or later in the 22.x series, or Node.js 24+, with npm 10+.
+Use Node.js 24.15.x or later in the 24.x series, or Node.js 26+, with npm
+12.2.0+. Automated builds pin Node.js 26.12.1 and npm 12.2.0, matching the
+validated release toolchain. Older npm override matching rejects this lockfile.
 The application uses published `mathjslab ^3.0.0` and
 `mathjslab-markdown ^0.13.1` dependencies. The exact public lockfile passed the
 [complete candidate validation](doc/application/release-validation-1.26.0.md)

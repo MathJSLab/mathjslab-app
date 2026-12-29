@@ -102,11 +102,13 @@ la [preparación de 1.26.0](doc/application/release-preparation-1.26.0.md) (en
 inglés) para los pendientes. `npm run verify:publication:config` comprueba
 metadatos y dependencias sin instalar, compilar ni publicar.
 
-Utilice una versión compatible de Node.js y npm. `npm run update` actualiza los
-rangos de dependencias, instala los paquetes, sincroniza los recursos
-compartidos de la organización y prepara las herramientas de compilación. Para
-instalar las versiones registradas en el lockfile, use `npm ci`; esto no
-sustituye la preparación de los recursos de la organización.
+Utilice Node.js 24.15+ en la línea 24.x o Node.js 26+, con npm 12.2.0+. Los
+builds automatizados fijan Node.js 26.12.1 y npm 12.2.0, según la validación.
+`npm run update` actualiza los rangos de dependencias, instala los paquetes,
+sincroniza los recursos compartidos de la organización y prepara las
+herramientas de compilación. Para instalar las versiones registradas en el
+lockfile, use `npm ci`; esto no sustituye la preparación de los recursos de la
+organización.
 
 Inspeccione los scripts y el manifiesto de copia antes de sincronizar: pueden
 sustituir recursos compartidos. Ejecute las actualizaciones de dependencias y

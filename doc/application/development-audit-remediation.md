@@ -110,10 +110,13 @@ both demonstrate the corrected tree, not just a zero lockfile-only report.
 ## Positive compatibility and validation
 
 The validation host is Node `26.12.1` with npm `12.2.0`, using private runtime
-dispatch and startup verification. The declared Node range remains
-`^22.18.0 || >=24`; its minimum version was not executed in this validation.
-All compatibility inputs are small, ordinary local fixtures. No advisory
-payload, vulnerability reproduction or resource-exhaustion test was used.
+dispatch and startup verification. At that remediation checkpoint the declared
+Node range was `^22.18.0 || >=24`; its minimum was not executed. The subsequent
+[CI toolchain correction](release-validation-1.26.0.md#ci-toolchain-follow-up)
+aligns automation and declared host requirements with npm 12.2.0 while
+retaining all package records and overrides. All compatibility inputs are
+small, ordinary local fixtures. No advisory payload, vulnerability reproduction
+or resource-exhaustion test was used.
 
 The three app regression tests cover the actual dependency owners:
 

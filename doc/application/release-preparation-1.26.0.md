@@ -25,6 +25,17 @@ entries. Direct ranges, scripts, Node requirements, original overrides and the
 remediation. This validation made no dependency change. Reevaluate these
 overrides when their upstream consumers support corrected versions directly.
 
+The first GitHub push, commit `83f40f4`, exposed a separate CI toolchain
+mismatch: Node 22.23.5 bundled npm 10.9.9, whose override matching rejected the
+corrected glob resolutions with `EUSAGE`. Automation now pins the validated
+Node 26.12.1/npm 12.2.0 pair in GitHub Actions, CircleCI and Netlify. The app
+requires npm 12.2.0+ and Node `^24.15.0 || >=26`; this satisfies npm's host
+requirements and the renderer dependency requiring Node 24+. Only root engine
+metadata changes in the lock; all 1,252 nonroot package records, versions,
+integrities and edges remain identical to the successful candidate. The
+dependency rules and security overrides were retained. See the
+[CI follow-up](release-validation-1.26.0.md#ci-toolchain-follow-up).
+
 ## Current validation and output selection
 
 The new candidate ran from `2026-12-29T16:45:22.962Z` to
@@ -57,11 +68,12 @@ shared/lazy resources and are not total startup or memory cost.
 
 1. The final app diff, scoped overrides and complete
    [candidate evidence](release-validation-1.26.0.md) have been reviewed. The
-   runtime, build configuration, tests, manifest and lock remain identical to
-   the successful candidate. Final documentation corrections distinguish the
-   published dependencies from earlier local-artifact checkpoints. The 30
-   baseline audit entries and post-remediation full-validation gap are
-   resolved.
+   runtime, production build configuration and tests remain identical to the
+   successful candidate. The subsequent CI correction changes automation and
+   root engine metadata only, without changing the package graph. Final
+   documentation corrections distinguish the published dependencies from
+   earlier local-artifact checkpoints. The 30 baseline audit entries and
+   post-remediation full-validation gap are resolved.
 2. Review the documented coverage limits, base paths, hosting headers/policies
    and cache invalidation for the selected complete production output set.
 3. Integrate the three pre-existing unstaged TS7 organization adjustments using
@@ -100,4 +112,6 @@ GitHub publication review corrected the three READMEs, migration status,
 architecture/sanitizer guidance, changelog wording and this handoff. Its
 documentation checks and Git publication receipt are retained in the separate
 release-review evidence directory above; the full candidate was not rerun for
-these documentation-only corrections.
+these documentation-only corrections. The separate CI follow-up checks the
+unchanged dependency graph with npm 12.2.0; the original full gate is not
+relabeled as a new run for those metadata/automation changes.
