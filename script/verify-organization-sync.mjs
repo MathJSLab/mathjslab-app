@@ -10,11 +10,15 @@ const organization = path.resolve(process.argv[2]);
 const manifestPath = 'resource/mathjslab-app/copy.repo.config.json';
 const published = fs.readFileSync(path.join(organization, manifestPath));
 assert.ok(published.equals(fs.readFileSync(path.join(organization, 'input', manifestPath))), 'Rebuild the organization manifest from its input source');
-assert.ok(published.equals(fs.readFileSync(path.join(root, 'copy.repo.config.json'))), 'Local and organization app manifests must match');
-const configuration = JSON.parse(published);
+const localManifest = fs.readFileSync(path.join(root, 'copy.repo.config.json'));
+assert.ok(published.equals(localManifest), 'Organization and app manifests must match exactly');
+const configuration = JSON.parse(localManifest);
+const destination = (entry) => (typeof entry === 'string' ? entry : (entry.dest ?? entry.src));
 const ownedFiles = [
     'eleventy.build.mjs',
     'eslint.config.cjs',
+    'tsconfig.webapp.json',
+    'tsconfig.build.json',
     'src/PlotEngine.ts',
     'src/Markdown.ts',
     'src/mathjslab.worker.ts',
@@ -26,11 +30,10 @@ const ownedFiles = [
     'src/CommandOutputResources.ts',
 ];
 const obsoleteFiles = ['src/outputFunction.ts', 'src/styles/constants.json.njk', 'src/styles/constants.json'];
-const destination = (entry) => (typeof entry === 'string' ? entry : (entry.dest ?? entry.src));
 for (const entry of configuration.files) assert.ok(![...ownedFiles, ...obsoleteFiles].includes(destination(entry)), `Unsafe synchronized file: ${destination(entry)}`);
 
-// Reproduce a freshly fetched organization manifest and the actual clean/copy
-// helper in an isolated checkout. No files in the real app are overwritten.
+// Reproduce the app-selected resources and the actual clean/copy helper against
+// a freshly fetched organization checkout. No real app files are overwritten.
 const reports = path.join(root, 'report');
 fs.mkdirSync(reports, { recursive: true });
 const fixture = fs.mkdtempSync(path.join(reports, 'organization-sync-'));
@@ -58,10 +61,10 @@ for (const [file] of expected) copy(inside(root, file), inside(app, file));
 const require = createRequire(import.meta.url);
 const helper = path.join(root, 'script/helper/copy-repo-files.ts');
 for (const mode of ['clean', 'copy']) {
-    copy(inside(shared, manifestPath), path.join(app, 'copy.repo.config.json'));
+    fs.writeFileSync(path.join(app, 'copy.repo.config.json'), localManifest);
     const output = execFileSync(process.execPath, [require.resolve('tsx/cli'), helper, mode, '--base-dir', repositories], { cwd: app, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     fs.writeFileSync(path.join(fixture, `${mode}.log`), output);
-    assert.ok(published.equals(fs.readFileSync(path.join(app, 'copy.repo.config.json'))), 'Manifest refresh changed the selected resources');
+    assert.ok(localManifest.equals(fs.readFileSync(path.join(app, 'copy.repo.config.json'))), 'Manifest refresh changed the selected resources');
     for (const [file, bytes] of expected) assert.ok(bytes.equals(fs.readFileSync(inside(app, file))), `${mode} overwrote or removed ${file}`);
     for (const file of obsoleteFiles) assert.ok(!fs.existsSync(inside(app, file)), `${mode} restored ${file}`);
 }
@@ -69,6 +72,6 @@ for (const entry of configuration.files) {
     const source = typeof entry === 'string' ? entry : entry.src;
     assert.ok(fs.readFileSync(inside(shared, source)).equals(fs.readFileSync(inside(app, destination(entry)))), `Incomplete copy: ${destination(entry)}`);
 }
-console.log('Organization input, published manifest and local manifest are byte-identical.');
+console.log('Organization input, distributed manifest and app manifest are byte-identical.');
 console.log(`Real clean/copy replay preserved ${ownedFiles.length} app-owned files and copied ${configuration.files.length} shared resources without restoring obsolete files.`);
 console.log(`Evidence: ${fixture}`);

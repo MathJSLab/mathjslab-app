@@ -5,11 +5,44 @@ project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## 1.26.0
+
+- Resolve development audit findings in file matching, Jest HTML parsing and
+  Webpack error formatting with scoped dependency overrides and positive
+  compatibility regressions. Keep the production dependency graph unchanged.
+
+- Prepare the application for MathJSLab 3.0.0 canonical column-major storage.
+  Cover matrix/cell presentation, session and Worker execution, and the app's
+  Plotly boundary on both numeric backends. Document isolated validation of the
+  preserved candidate and the coordinated public dependency handoff.
+- Refresh all project dependency ranges through the existing update script,
+  including the previously excluded Node typings and Chalk. Require Node 22.18+
+  in the 22.x line to match webpack-cli 8.
+
+- Use the native TypeScript 7 compiler for ts-loader 10 while keeping the
+  TypeScript 6 API for Jest and lint. Enable peer resolution and override the
+  Markdown sanitizer pin with DOMPurify 3.5.2.
+
+- Remove the Mermaid 12 D3 workaround when consuming the published Markdown
+  distribution's Mermaid Max 13 renderer. Keep the real chapter tooltip
+  regression across the browser matrix.
+
+- Select the Terser backend explicitly for app, standalone Markdown and Worker
+  builds. Webpack 5.114.4's native minifier corrupts ELK syntax, ABC font
+  assignments and Verovio initialization in these distributions.
+
+- Add a read-only publication configuration check and exclude local validation
+  evidence and private vendor snapshots from npm packaging.
+
+- Resolve browser DOMPurify imports consistently from Markdown's direct
+  dependency, including HTML-labels imports originating in a linked renderer.
+  Keep the public ESM entry and the existing sanitizer version floor.
+
 ## 1.25.0
 
-- Update to mathjslab-markdown 0.11.0, which adds Vega JSON fences,
-  standalone SVG exports for supported diagrams and charts, and browser PNG
-  conversion for supported SVG exports.
+- Update to mathjslab-markdown 0.11.0, which adds Vega JSON fences, standalone
+  SVG exports for supported diagrams and charts, and browser PNG conversion for
+  supported SVG exports.
 - Add localized catalogue entries for the new Vega and Vega-Lite recipes.
 - Refresh Marked to 18.2.0, Plotly.js to 4.3.0, and build and test
   dependencies. Update the dependency lockfile.

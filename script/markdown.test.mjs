@@ -37,14 +37,31 @@ function service() {
     const mathClears = [];
     const smiles = [];
     const libraryLoads = [];
-    const mermaid = {
-        initialize() {},
-        async render(id, source) {
-            calls.push({ id, source });
-            await Promise.resolve();
-            if (source === 'invalid') throw new Error('Invalid diagram');
-            return { svg: `<svg id="${id}"></svg>`, bindFunctions: (node) => bindings.push(node) };
-        },
+    const mermaidInstances = [];
+    const mermaidConfigurations = [];
+    const mermaidPlugins = [];
+    const htmlLabelsOptions = [];
+    const createMermaid = () => {
+        let pluginsReady = false;
+        const mermaid = {
+            async registerPlugins(plugins) {
+                mermaidPlugins.push(Array.from(plugins, (plugin) => plugin.id));
+                await Promise.resolve();
+                pluginsReady = true;
+            },
+            initialize(options) {
+                assert.ok(pluginsReady, 'Register Mermaid plugins before initialization');
+                mermaidConfigurations.push({ ...options });
+            },
+            async render(id, source) {
+                calls.push({ id, source });
+                await Promise.resolve();
+                if (source === 'invalid') throw new Error('Invalid diagram');
+                return { svg: `<svg id="${id}"></svg>`, bindFunctions: (node) => bindings.push(node) };
+            },
+        };
+        mermaidInstances.push(mermaid);
+        return mermaid;
     };
     const document = element();
     document.baseURI = 'http://localhost/';
@@ -128,7 +145,13 @@ function service() {
                 return true;
             },
         },
-        mermaid,
+        '@mermaid-js/mermaid-max': { createMermaid },
+        '@mermaid-js/plugin-html-labels/loader': {
+            createHtmlLabelsLoader(options) {
+                htmlLabelsOptions.push({ ...options });
+                return { id: 'html-labels' };
+            },
+        },
         marked: { Marked },
         'smiles-drawer': { __esModule: true, default: SmilesDrawer },
     };
@@ -152,7 +175,7 @@ function service() {
         });
         const compatibleOutput = outputText.replaceAll('import.meta.url', JSON.stringify(new URL(path.relative(path.dirname(resolved), resolved), import.meta.url).href));
         const require = (name) => {
-            if (name === 'mermaid' || name === 'smiles-drawer') libraryLoads.push(name);
+            if (['@mermaid-js/mermaid-max', '@mermaid-js/plugin-html-labels/loader', 'smiles-drawer'].includes(name)) libraryLoads.push(name);
             const normalized = name.replace(/\.js$/, '');
             if (imports[normalized]) return imports[normalized];
             if (name.startsWith('mathjslab-markdown')) {
@@ -181,7 +204,24 @@ function service() {
     const { Markdown, markdownEngine } = load(path.join(sourceRoot, 'Markdown'));
     const { MarkdownEngine } = load(nodeRequire.resolve('mathjslab-markdown'));
     Markdown.initialize();
-    return { Markdown, MarkdownEngine, markdownEngine, calls, bindings, evaluations, libraryLoads, math, mathClears, mathTypesets, smiles, document };
+    return {
+        Markdown,
+        MarkdownEngine,
+        markdownEngine,
+        calls,
+        bindings,
+        evaluations,
+        libraryLoads,
+        mermaidInstances,
+        mermaidConfigurations,
+        mermaidPlugins,
+        htmlLabelsOptions,
+        math,
+        mathClears,
+        mathTypesets,
+        smiles,
+        document,
+    };
 }
 
 test('code and Mermaid source survive HTML parsing without interpreting tags or entities', async () => {
@@ -430,13 +470,18 @@ test('GitHub math syntaxes are isolated from prose and rendered by MathJax', asy
 });
 
 test('built-in extension manifests keep libraries lazy, styles local, and rendered objects disposable', async () => {
-    const { markdownEngine: engine, document, libraryLoads } = service();
+    const { markdownEngine: engine, document, libraryLoads, mermaidInstances, mermaidConfigurations, mermaidPlugins, htmlLabelsOptions } = service();
     const container = document.createElement('div');
     container.innerHTML = engine.parse(['```mermaid', 'graph TD; A-->B', '```', '', '```smiles', 'C', '```', '', '```mathjslab', 'a = 1', '```'].join('\n'));
     assert.deepEqual(libraryLoads, []);
+    assert.equal(mermaidInstances.length, 0);
 
     await engine.typeset(container);
-    assert.deepEqual([...libraryLoads].sort(), ['mermaid', 'smiles-drawer']);
+    assert.deepEqual([...libraryLoads].sort(), ['@mermaid-js/mermaid-max', '@mermaid-js/plugin-html-labels/loader', 'smiles-drawer']);
+    assert.equal(mermaidInstances.length, 1);
+    assert.deepEqual(mermaidConfigurations, [{ theme: 'neutral', securityLevel: 'strict' }]);
+    assert.deepEqual(mermaidPlugins, [['html-labels']]);
+    assert.deepEqual(htmlLabelsOptions, [{ defaultEnabled: true, secure: false }]);
     for (const name of ['syntax-highlight', 'mermaid', 'smiles', 'mathjslab']) {
         assert.equal(container.querySelectorAll(`style[data-markdown-extension-style="${name}"]`).length, 1);
     }

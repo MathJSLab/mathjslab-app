@@ -25,4 +25,38 @@ describe('legacy command presentation', () => {
         expect(table.rows[0]!.cells).toHaveLength(1);
         expect(table.textContent).toContain('clear');
     });
+
+    it('keeps matrix literal rows in source and result MathML', () => {
+        const table = render('[1+0,2+0,3+0;4+0,5+0,6+0]');
+        expect(table.rows[0]!.cells).toHaveLength(3);
+        const input = table.rows[0]!.cells[0]!.querySelector('mrow > mtable')!;
+        expect(Array.from(input.children, (row) => Array.from(row.children, (cell) => cell.textContent))).toEqual([
+            ['1+0', '2+0', '3+0'],
+            ['4+0', '5+0', '6+0'],
+        ]);
+        const matrix = table.rows[0]!.cells[2]!.querySelector('mrow > mtable')!;
+        expect(Array.from(matrix.children, (row) => Array.from(row.children, (cell) => cell.textContent))).toEqual([
+            ['1', '2', '3'],
+            ['4', '5', '6'],
+        ]);
+    });
+
+    it('presents consecutive pages as matrix rows and keeps heterogeneous cell literals', () => {
+        const table = render('reshape(1:12,2,3,2)');
+        const matrices = table.rows[0]!.cells[2]!.querySelectorAll('mrow > mtable');
+        expect(Array.from(matrices, (matrix) => Array.from(matrix.children, (row) => Array.from(row.children, (cell) => cell.textContent)))).toEqual([
+            [
+                ['1', '3', '5'],
+                ['2', '4', '6'],
+            ],
+            [
+                ['7', '9', '11'],
+                ['8', '10', '12'],
+            ],
+        ]);
+        const cells = render("{[1,2],'lesson';3,4}");
+        expect(cells.textContent).toContain('lesson');
+        expect(cells.textContent).toContain('{');
+        expect(cells.textContent).toContain('}');
+    });
 });

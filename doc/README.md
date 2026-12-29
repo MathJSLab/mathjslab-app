@@ -6,6 +6,9 @@ installed packages. All documentation here is maintained in English.
 ## Application guides
 
 - [Architecture and package boundaries](application/architecture.md)
+- [Release preparation for 1.26.0](application/release-preparation-1.26.0.md)
+- [Development dependency audit remediation](application/development-audit-remediation.md)
+- [Isolated candidate validation for 1.26.0](application/release-validation-1.26.0.md)
 - [Maintenance workflow and Git publication](application/maintenance.md)
 - [Markdown integration](application/markdown-integration.md)
 - [HDL integration validation](application/hdl-validation.md)

@@ -67,8 +67,8 @@ recursos exigem conexão com a Internet; a execução HDL tem requisitos própri
 de runtime e autorização descritos no
 [guia HDL](doc/application/hdl-validation.md) (em inglês).
 
-O catálogo contém **486 templates de exemplos**, incluindo **107 entradas
-Markdown por idioma da interface**: 106 documentos localizados do
+O catálogo contém **488 templates de exemplos**, incluindo **109 entradas
+Markdown por idioma da interface**: 108 documentos localizados do
 `mathjslab-markdown` e a entrada compartilhada do livro de Eletrônica Digital.
 Os exemplos numéricos abrangem álgebra linear, estatística, programação,
 processamento de sinais, métodos numéricos e gráficos. Nos três idiomas da
@@ -91,11 +91,25 @@ Para contribuir com este projeto, consulte nossas
 
 ## Desenvolvimento e validação
 
+A aplicação utiliza as dependências publicadas `mathjslab ^3.0.0` e
+`mathjslab-markdown ^0.13.1`. O lockfile público passou pela
+[validação completa](doc/application/release-validation-1.26.0.md) em nova
+instalação isolada, incluindo as correções da auditoria de desenvolvimento. O
+[guia de migração](doc/engine-3.0.0-migration.md) descreve o modelo de arrays e
+os checkpoints anteriores com artefatos locais. Consulte o
+[preparo da versão 1.26.0](doc/application/release-preparation-1.26.0.md) (em
+inglês) para as pendências. `npm run verify:publication:config` confere
+metadados e dependências sem instalar, compilar ou publicar.
+
 Utilize uma versão compatível do Node.js e o npm. `npm run update` atualiza as
 faixas de dependências, instala os pacotes, sincroniza os recursos
 compartilhados da organização e prepara as ferramentas de build. Para instalar
 as versões já registradas no lockfile, use `npm ci`; isso não substitui a
 preparação dos recursos da organização.
+
+Inspecione os scripts e o manifesto de cópia antes de sincronizar: recursos
+compartilhados podem ser substituídos. Execute atualizações de dependências e
+validações de release em uma cópia isolada.
 
 | Comando                    | Finalidade                                                                                                                                   |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |

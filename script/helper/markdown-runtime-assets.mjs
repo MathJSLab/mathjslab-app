@@ -4,17 +4,17 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
-/**
- * Preserve D3's transition prototype registration when Mermaid imports only select().
- * D3 7.9.1 marks its barrel side-effect-free, allowing production builds to skip
- * d3-transition despite Mermaid's tooltip handlers calling selection.transition().
- * Resolve from Mermaid's installation so linked adapters use the same D3 identity.
- */
-export function markdownD3SideEffectsRule() {
-    const markdownRequire = createRequire(require.resolve('mathjslab-markdown'));
-    const mermaidRequire = createRequire(markdownRequire.resolve('mermaid'));
-    return { include: mermaidRequire.resolve('d3'), sideEffects: true };
-}
+const webpackRequire = createRequire(require.resolve('webpack'));
+const resolveBrowserESM = webpackRequire('enhanced-resolve').create.sync({
+    conditionNames: ['browser', 'import', 'default'],
+    mainFields: ['browser', 'module', 'main'],
+    extensions: ['.js', '.mjs'],
+});
+const sanitizerBrowserEntry = resolveBrowserESM(path.dirname(require.resolve('mathjslab-markdown')), 'dompurify');
+if (typeof sanitizerBrowserEntry !== 'string') throw new Error('Cannot resolve the Markdown DOMPurify public browser ESM entry.');
+
+/** Keep every browser sanitizer on Markdown's direct dependency, including linked renderers. */
+export const markdownBrowserAliases = { dompurify$: sanitizerBrowserEntry };
 
 const netlistPackages = () => {
     // Resolve optional renderer dependencies from their owning package. A local

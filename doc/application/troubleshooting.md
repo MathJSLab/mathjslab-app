@@ -91,13 +91,46 @@ historical audit logs are not maintained documentation.
 
 ## Mermaid tooltip errors after dependency updates
 
-If chapter navigation reports `transition is not a function`, inspect the D3
-barrel's side-effect metadata. With D3 7.9.1, production export pruning can
-omit the `d3-transition` prototype registration used by Mermaid tooltip
-handlers. `markdownD3SideEffectsRule()` preserves evaluation of the owning
-Mermaid D3 entry in both app and standalone Markdown builds, without disabling
-tree shaking globally. Keep that rule when updating the Webpack configurations.
+Older Mermaid 12 builds needed a D3 side-effect rule because production pruning
+could omit transition prototype registration. The installed Markdown renderer
+uses Mermaid Max 13 and explicit plugins; Mermaid 13 does not depend on that D3
+barrel. The obsolete app rule and its barrel-specific Node test have been
+removed, since resolving that dependency prevents the new build from loading.
 
-The small `markdown-d3-side-effects.test.mjs` infrastructure regression checks
-production pruning. The real chapter test explicitly enters and leaves a
-Mermaid node and retains the zero-page-error assertion.
+Check that the installed Markdown, Mermaid Max and HTML-label plugin versions
+belong to the same distribution. The real chapter browser regression still
+explicitly enters and leaves a Mermaid node and retains the zero-page-error
+assertion in all three browser projects.
+
+## Sanitizer copies in linked renderer dependencies
+
+An app override does not rewrite an already installed sibling package tree. The
+HTML-labels plugin can therefore retain its own DOMPurify copy even when
+Markdown's direct dependency and the app override require a newer version.
+
+`markdownBrowserAliases` in `script/helper/markdown-runtime-assets.mjs` selects
+the public browser/import ESM sanitizer from Markdown's direct dependency. The
+app, standalone component and observation Worker share that alias. Keep the
+sanitizer override and the alias together; an alias to the package directory
+can select the browser UMD file instead of the public ESM entry.
+
+The focused resolution regression uses Webpack's real resolver and a benign
+HTML round trip. It does not change the physical linked installation or clear
+its `npm ls` findings. The release uses a clean public installation with no
+invalid resolutions; see the
+[current candidate record](release-validation-1.26.0.md) and
+[release handoff](release-preparation-1.26.0.md). The linked-tree issue remains
+relevant only when intentionally testing local development packages.
+
+## Invalid production chunks after minifier updates
+
+The app, standalone Markdown and observation Worker configurations explicitly
+select `MinimizerPlugin.terserMinify`. The plugin is a direct development
+dependency. Keep that backend selection when synchronizing build resources.
+
+With Webpack 5.114.4's native minifier, a build can exit successfully while
+emitting invalid ELK JavaScript or changing ABC font assignments and Verovio
+`await` precedence. The bundle analyzer's parse warning is therefore
+actionable. Check emitted JavaScript syntax and the real extension browser
+audits after changing the minifier. A successful Webpack exit alone does not
+verify those renderers.

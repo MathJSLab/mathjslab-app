@@ -25,6 +25,43 @@ test.beforeEach(async ({ page }) => {
     await expect(page.locator('markdown-document')).toHaveAttribute('state', 'ready', { timeout: 20_000 });
 });
 
+for (const backend of ['number', 'decimal']) {
+    test(`preserves literal rows, pages and cells through the app Worker with the ${backend} backend`, async ({ page }) => {
+        const result = await page.evaluate(async (backend) => {
+            const { executor, serialize } = window.mathJSLabWorkerTest;
+            const session = await executor.createSession({});
+            const context = { blockIndex: 0, statementIndex: 0 };
+            try {
+                const matrix = await serialize(
+                    await session.execute(
+                        `configure("real","${backend}"); global count; count=0;
+function y=sample(v), global count; count+=1; pause(0); y=v; end;
+A=[sample(1),sample(2),sample(3);sample(4),sample(5),sample(6)];
+P=cat(3,A,A+6); C={P(:,:,2),'lesson';A,42}; C{1,1}+C{2,1}`,
+                        context,
+                    ),
+                );
+                const cells = await serialize(await session.execute('C', context));
+                const count = await serialize(await session.execute('count', context));
+                const markup = document.createElement('div');
+                markup.innerHTML = matrix.outputs.find((output) => output.markup)?.markup ?? '';
+                const rows = Array.from(markup.querySelector('mrow > mtable')?.children ?? [], (row) => Array.from(row.children, (cell) => cell.textContent));
+                return { matrix, cells, count, rows };
+            } finally {
+                await session.dispose?.();
+            }
+        }, backend);
+        expect(result.matrix.status, result.matrix.error).toBe('success');
+        expect(result.rows).toEqual([
+            ['8', '10', '12'],
+            ['14', '16', '18'],
+        ]);
+        expect(result.cells.status, result.cells.error).toBe('success');
+        expect(result.cells.outputs.find((output) => output.markup)?.markup).toContain('lesson');
+        expect(result.count.outputs.find((output) => output.markup)?.markup).toContain('<mn>6</mn>');
+    });
+}
+
 test('renders retained calls and loops through Markdown statement slicing and shared document workspace', async ({ page }) => {
     await page.evaluate(() => {
         const harness = window.mathJSLabWorkerTest;

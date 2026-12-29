@@ -68,15 +68,19 @@ The standalone browser-test build uses package specifiers directly as Webpack
 entries. It preserves the existing dist/markdown-document entry URLs and shared
 module identity without source shims or app-generated package declarations.
 Types come from the installed package. The app owns its Plotly integration,
-Eleventy entry script and ESLint configuration; organization synchronization
-must preserve those files.
+Eleventy entry script, ESLint configuration and TypeScript build
+configurations; organization synchronization must preserve those files.
 
 The synchronization manifest is maintained in the organization repository at
 input/resource/mathjslab-app/copy.repo.config.json and distributed from
 resource/mathjslab-app/copy.repo.config.json. Keep both organization copies and
 the app manifest aligned before publishing organization changes and running an
-app update. To replay a freshly fetched manifest and the real clean/copy helper
-in an isolated checkout, run:
+app update. Both organization manifests exclude the app-owned TypeScript
+configuration, and the shared template omits the removed `baseUrl` option for
+TypeScript 7. The local organization and app manifests are aligned; see the
+[engine migration guide](../engine-3.0.0-migration.md) for validation details.
+To replay the selected manifest and the real clean/copy helper in an isolated
+checkout, run:
 
 ```sh
 node script/verify-organization-sync.mjs ../mathjslab-github
@@ -90,15 +94,16 @@ Infrastructure checks enforce this dependency boundary and resolve source
 imports, alongside browser tests of app commands, Workers and the standalone
 package entry points.
 
-AJV 8 remains an explicit development dependency: the repository installs with
-legacy-peer-deps=true, so the AJV peer of ajv-keywords must resolve to the
-compatible major version required by the Webpack schema validators. The
-infrastructure suite checks that those validators load and validate options.
+Peer dependency resolution is enabled. AJV 8 remains an explicit development
+dependency so the Webpack schema validators use the compatible major required
+by ajv-keywords. The infrastructure suite checks that those validators load and
+validate options.
 
 The app also enforces the Markdown package's netlistsvg JSON5/yargs overrides
-at its own root: npm does not inherit overrides from dependencies. ESLint 10 is
-retained; the unused import-rule plugin with an incompatible peer range was
-removed without removing active lint rules.
+at its own root: npm does not inherit overrides from dependencies. An app
+override retains DOMPurify 3.5.2, matching the published Markdown dependency.
+ESLint 10 is retained; the unused import-rule plugin with an incompatible peer
+range was removed without removing active lint rules.
 
 Package versions and local development references are defined by `package.json`
 and the lockfile. Documentation does not substitute for testing the installed

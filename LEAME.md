@@ -68,8 +68,8 @@ recursos requieren conexión a Internet; la ejecución HDL tiene requisitos
 propios de runtime y autorización descritos en la
 [guía HDL](doc/application/hdl-validation.md) (en inglés).
 
-El catálogo contiene **486 plantillas de ejemplos**, incluidas **107 entradas
-Markdown por idioma de la interfaz**: 106 documentos localizados de
+El catálogo contiene **488 plantillas de ejemplos**, incluidas **109 entradas
+Markdown por idioma de la interfaz**: 108 documentos localizados de
 `mathjslab-markdown` y la entrada compartida del libro de Electrónica Digital.
 Los ejemplos numéricos abarcan álgebra lineal, estadística, programación,
 procesamiento de señales, métodos numéricos y gráficos. En los tres idiomas de
@@ -92,11 +92,25 @@ Para contribuir a este proyecto, consulte nuestras
 
 ## Desarrollo y validación
 
+La aplicación utiliza las dependencias publicadas `mathjslab ^3.0.0` y
+`mathjslab-markdown ^0.13.1`. El lockfile público pasó la
+[validación completa](doc/application/release-validation-1.26.0.md) en una
+nueva instalación aislada, incluidas las correcciones de la auditoría de
+desarrollo. La [guía de migración](doc/engine-3.0.0-migration.md) describe el
+modelo de arrays y los checkpoints anteriores con artefactos locales. Consulte
+la [preparación de 1.26.0](doc/application/release-preparation-1.26.0.md) (en
+inglés) para los pendientes. `npm run verify:publication:config` comprueba
+metadatos y dependencias sin instalar, compilar ni publicar.
+
 Utilice una versión compatible de Node.js y npm. `npm run update` actualiza los
 rangos de dependencias, instala los paquetes, sincroniza los recursos
 compartidos de la organización y prepara las herramientas de compilación. Para
 instalar las versiones registradas en el lockfile, use `npm ci`; esto no
 sustituye la preparación de los recursos de la organización.
+
+Inspeccione los scripts y el manifiesto de copia antes de sincronizar: pueden
+sustituir recursos compartidos. Ejecute las actualizaciones de dependencias y
+las validaciones de release en una copia aislada.
 
 | Comando                    | Propósito                                                                                                                                           |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |

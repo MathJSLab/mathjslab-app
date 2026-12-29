@@ -22,7 +22,7 @@ async function execute(page: Page, source: string) {
 }
 
 for (const locale of ['en', 'pt', 'es']) {
-    test(`startup executes every prompt in order with registry packages (${locale})`, async ({ page }) => {
+    test(`startup executes every prompt in order with installed packages (${locale})`, async ({ page }) => {
         await start(page, locale);
         await expect(page.locator('command-prompt [data-execution-state="success"]')).toHaveCount(9);
         await expect(page.locator('command-prompt [data-execution-state="error"]')).toHaveCount(0);

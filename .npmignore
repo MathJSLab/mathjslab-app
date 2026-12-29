@@ -62,3 +62,8 @@ node_modules/
 # OpenAI Codex Agent
 .agents/
 .codex/
+
+# Local validation evidence and private development snapshots
+test-results/
+vendor/
+coverage/

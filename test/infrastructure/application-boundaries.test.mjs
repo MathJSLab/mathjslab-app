@@ -57,6 +57,8 @@ test('shared-repository updates cannot overwrite app-owned build, lint, Markdown
     const appOwned = new Set([
         'eleventy.build.mjs',
         'eslint.config.cjs',
+        'tsconfig.webapp.json',
+        'tsconfig.build.json',
         'src/Markdown.ts',
         'src/mathjslab.worker.ts',
         'src/PlotEngine.ts',
@@ -71,6 +73,15 @@ test('shared-repository updates cannot overwrite app-owned build, lint, Markdown
         const destination = typeof entry === 'string' ? entry : (entry.dest ?? entry.src);
         assert.ok(!appOwned.has(destination), `Shared copy would overwrite ${destination}`);
         assert.ok(!['src/outputFunction.ts', 'src/styles/constants.json.njk'].includes(destination), `Shared copy would restore obsolete ${destination}`);
+    }
+});
+
+test('application TypeScript configurations do not restore the removed baseUrl option', () => {
+    for (const filename of ['tsconfig.webapp.json', 'tsconfig.build.json']) {
+        const configuration = ts.readConfigFile(path.join(root, filename), ts.sys.readFile);
+        assert.equal(configuration.error, undefined, `${filename} must parse`);
+        const effective = ts.parseJsonConfigFileContent(configuration.config, ts.sys, root);
+        assert.equal(effective.options.baseUrl, undefined, `${filename} must remain compatible with the TypeScript 7 compiler`);
     }
 });
 

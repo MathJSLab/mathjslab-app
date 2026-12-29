@@ -28,7 +28,7 @@ const tsPluginConfigRules = {
 
 module.exports = [
     {
-        ignores: ['dist/**', 'node_modules/**', 'script/build/**', 'report/**', 'test/result/**', 'playwright-report/**', '.npm/**', '*.min.*'],
+        ignores: ['dist/**', 'node_modules/**', 'script/build/**', 'report/**', 'test-results/**', 'test/result/**', 'playwright-report/**', '.npm/**', '*.min.*'],
     },
     {
         files: ['src/**/*.ts'],

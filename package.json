@@ -1,6 +1,6 @@
 {
     "name": "mathjslab-app",
-    "version": "1.25.0",
+    "version": "1.26.0",
     "description": "MathJSLab - An interpreter with language syntax like MATLAB®/Octave, ISBN 978-65-00-82338-7. A demo application from the mathjslab npm package, ISBN 978-65-00-84828-1.",
     "repository": {
         "type": "git",
@@ -120,65 +120,68 @@
         "test:examples:coverage": "node script/check-markdown-examples.mjs",
         "prebuild:markdown-test-worker": "npm run build:eleventy && npm run build:assets",
         "test:candidate": "node script/validate-candidate.mjs",
-        "verify:runtime:distribution": "node script/verify-runtime-distribution.mjs"
+        "verify:runtime:distribution": "node script/verify-runtime-distribution.mjs",
+        "verify:publication:config": "node script/verify-publication-config.mjs"
     },
     "devDependencies": {
-        "@11ty/eleventy": "^3.1.8",
+        "@11ty/eleventy": "^3.2.0",
         "@11ty/eleventy-img": "^7.1.1",
-        "@playwright/test": "1.65.1",
+        "@playwright/test": "1.66.1",
         "@prettier/plugin-xml": "^3.4.2",
         "@resvg/resvg-js": "^2.6.2",
         "@types/jest": "^30.0.0",
-        "@types/node": "24.10.1",
+        "@types/node": "26.6.12",
         "@types/plotly.js-dist-min": "^2.3.4",
         "@types/webpack-bundle-analyzer": "^4.7.0",
         "@types/wicg-file-system-access": "^2023.10.7",
-        "@typescript-eslint/eslint-plugin": "^8.72.2",
-        "@typescript-eslint/parser": "^8.72.2",
-        "ajv": "^8.20.0",
-        "chalk": "^6.0.0",
+        "@typescript-eslint/eslint-plugin": "^8.79.0",
+        "@typescript-eslint/parser": "^8.79.0",
+        "@typescript/native": "npm:typescript@^7.1.2",
+        "ajv": "^8.21.0",
+        "chalk": "^6.0.1",
         "coffeescript": "^2.7.1",
         "cross-env": "^10.1.0",
         "cson": "^8.4.0",
         "css-loader": "^7.1.5",
-        "eslint": "^10.15.0",
-        "eslint-config-prettier": "^10.1.8",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-prettier": "^5.5.7",
-        "globals": "^17.14.0",
+        "globals": "^17.15.1",
         "html-webpack-plugin": "^5.6.8",
-        "intl-messageformat": "^12.1.5",
+        "intl-messageformat": "^13.0.0",
         "jest": "^30.5.2",
         "jest-environment-jsdom": "^30.5.2",
-        "jimp": "^1.6.1",
+        "jimp": "^2.4.0",
         "json5": "^2.2.3",
         "mini-css-extract-plugin": "^2.10.2",
-        "node-html-parser": "^9.0.7",
+        "minimizer-webpack-plugin": "^5.16.3",
+        "node-html-parser": "^9.0.25",
         "png-to-ico": "^3.0.2",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.3",
         "replace-in-file": "^9.0.0",
-        "sass": "^1.108.2",
-        "sass-loader": "^17.1.0",
+        "sass": "^2.3.0",
+        "sass-loader": "^17.2.0",
         "shx": "^0.4.0",
         "smol-toml": "^1.9.1",
         "style-loader": "^4.0.0",
-        "ts-jest": "^29.4.15",
-        "ts-loader": "^9.6.2",
+        "ts-jest": "^29.4.16",
+        "ts-loader": "^10.0.1",
         "tsconfig-paths": "^4.2.0",
-        "tsx": "^4.23.15",
+        "tsx": "^4.23.16",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
         "uuid": "^14.0.3",
-        "webpack": "^5.112.2",
-        "webpack-bundle-analyzer": "^5.4.2",
-        "webpack-cli": "^7.3.1",
-        "webpack-dev-server": "^6.1.0",
+        "webpack": "^5.114.5",
+        "webpack-bundle-analyzer": "^5.4.3",
+        "webpack-cli": "^8.0.0",
+        "webpack-dev-server": "^6.4.1",
         "yaml": "^2.9.1"
     },
     "dependencies": {
-        "highlight.js": "^11.12.0",
-        "marked": "^18.2.0",
-        "mathjslab": "^2.10.0",
-        "mathjslab-markdown": "^0.11.0",
-        "plotly.js-dist-min": "^4.3.0"
+        "highlight.js": "^11.13.0",
+        "marked": "^18.4.5",
+        "mathjslab": "^3.0.0",
+        "mathjslab-markdown": "^0.13.1",
+        "plotly.js-dist-min": "^4.4.0"
     },
     "allowScripts": {
         "unrs-resolver": true,
@@ -186,13 +189,31 @@
         "@parcel/watcher": true
     },
     "engines": {
-        "node": "^22.13.0 || >=24",
+        "node": "^22.18.0 || >=24",
         "npm": ">=10"
     },
     "overrides": {
         "netlistsvg": {
             "json5": "$json5",
             "yargs": "^17.7.2"
+        },
+        "ts-loader": {
+            "typescript": "$typescript"
+        },
+        "dompurify": "^3.5.2",
+        "glob@>=9.0.0 <14.0.6": "^14.0.6",
+        "test-exclude@7.0.2": {
+            "minimatch": "^11.0.8"
+        },
+        "jsdom@26.1.0": {
+            "parse5": "^8.1.1"
+        },
+        "@types/jsdom@21.1.7": {
+            "parse5": "^8.1.1"
+        },
+        "renderkid@3.0.0": {
+            "css-select": "^7.0.0",
+            "htmlparser2": "^11.0.0"
         }
     }
 }

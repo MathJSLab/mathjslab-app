@@ -1,8 +1,9 @@
 import { mathjslabAliases, MathJSLabDistributionPlugin } from './script/helper/mathjslab-distribution.mjs';
-import { markdownD3SideEffectsRule, MarkdownNetlistBrowserPlugin, MarkdownRuntimeAssetsPlugin } from './script/helper/markdown-runtime-assets.mjs';
+import { markdownBrowserAliases, MarkdownNetlistBrowserPlugin, MarkdownRuntimeAssetsPlugin } from './script/helper/markdown-runtime-assets.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import webpack from 'webpack';
+import MinimizerPlugin from 'minimizer-webpack-plugin';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,19 +23,18 @@ export default (_environment: unknown, arguments_: { mode?: 'development' | 'pro
     experiments: { outputModule: true },
     module: {
         rules: [
-            markdownD3SideEffectsRule(),
             { test: /run-tex\.js$/i, resourceQuery: /url/, type: 'asset/resource', generator: { filename: 'tikzjax/run-tex.js' } },
             { test: /\.css$/i, resourceQuery: /inline/, type: 'asset/source' },
         ],
     },
     resolve: {
-        alias: mathjslabAliases,
+        alias: { ...mathjslabAliases, ...markdownBrowserAliases },
         extensions: ['.ts', '.js'],
         // netlistsvg/onml only needs sax.parser(); no Node stream polyfill is needed.
         fallback: { module: false, stream: false },
         extensionAlias: { '.js': ['.js', '.ts'] },
     },
-    optimization: { runtimeChunk: 'single', splitChunks: { chunks: 'all' } },
+    optimization: { runtimeChunk: 'single', splitChunks: { chunks: 'all' }, minimizer: [new MinimizerPlugin({ minify: MinimizerPlugin.terserMinify })] },
     ignoreWarnings: [
         {
             module: /node_modules[\\/]mathjax[\\/]tex-svg\.js$/,

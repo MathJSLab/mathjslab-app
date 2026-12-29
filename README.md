@@ -64,8 +64,8 @@ educational extensions. Some resources require a network connection; HDL
 execution has its own runtime and authorization requirements described in the
 [HDL guide](doc/application/hdl-validation.md).
 
-The catalogue contains **486 example templates**, including **107 Markdown
-entries per interface language**: 106 localized documents from
+The catalogue contains **488 example templates**, including **109 Markdown
+entries per interface language**: 108 localized documents from
 `mathjslab-markdown` and the shared Digital Electronics book entry. Numerical
 examples cover linear algebra, statistics, programming, signal processing,
 numerical methods and graphics. In all three interface languages, Digital
@@ -88,12 +88,22 @@ To contribute to this project see our
 
 ## Development and validation
 
-Use Node.js 22.13.x or later in the 22.x series, or Node.js 24+, with npm 10+.
-The release uses `mathjslab ^2.10.0` and `mathjslab-markdown ^0.10.0` from the
-registry. `npm run update` updates dependency ranges, installs packages,
-synchronizes shared organization resources and prepares build helpers. To
-install the versions already recorded in the lockfile, use `npm ci`; this does
-not replace organization resource setup.
+Use Node.js 22.18.x or later in the 22.x series, or Node.js 24+, with npm 10+.
+The application uses published `mathjslab ^3.0.0` and
+`mathjslab-markdown ^0.13.1` dependencies. The exact public lockfile passed the
+[complete candidate validation](doc/application/release-validation-1.26.0.md)
+in a fresh isolated installation, including the development audit corrections.
+The [engine migration guide](doc/engine-3.0.0-migration.md) describes the array
+model and earlier local-artifact checkpoints. The release handoff is tracked in
+the
+[1.26.0 release preparation](doc/application/release-preparation-1.26.0.md).
+
+`npm run update` updates dependency ranges, installs packages, synchronizes
+shared organization resources and prepares build helpers. Inspect those scripts
+and the copy manifest before using them: synchronization can replace shared
+files. Use an isolated copy for dependency updates and release validation.
+`npm ci` installs the versions recorded in the lockfile; it does not replace
+organization resource setup.
 
 | Command                               | Purpose                                                                                                               |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
@@ -107,6 +117,7 @@ not replace organization resource setup.
 | `npm run install:browsers`            | Install Chromium, Firefox and WebKit for Playwright                                                                   |
 | `npm run test:browser:all`            | Build and run the browser integration matrix                                                                          |
 | `npm run test:candidate`              | Build and validate the release candidate without updating dependencies, committing or publishing                      |
+| `npm run verify:publication:config`   | Check local release metadata and dependency configuration without installing, building or publishing                  |
 | `npm run verify:runtime:distribution` | Verify installed packages and matching prepared core/runtime/Worker outputs                                           |
 | `npm run clean`                       | Remove generated build files                                                                                          |
 | `npm run clean:all`                   | Also remove synchronized resources, dependencies and the lockfile; run update afterwards                              |
@@ -126,7 +137,7 @@ native HDL and live map checks, and browser prerequisites.
 
 For release metadata, validation evidence and the boundary between preparation
 and publication, see the
-[release preparation guide](doc/application/release-preparation.md).
+[release preparation guide](doc/application/release-preparation-1.26.0.md).
 
 ## Community
 
@@ -143,9 +154,9 @@ Join the community chat:
 
 ## Local development
 
-Development uses the installed registry packages. Sibling `file:` dependencies
-are optional when testing unpublished integrations. Start the local server
-without opening a browser:
+Development uses the installed public package distributions. Local sibling
+dependencies are optional for unpublished integration work and must not replace
+the release lockfile. Start the local server without opening a browser:
 
 ```shell
 npm run build:dev -- --host 127.0.0.1 --port 8080 --server-type http --no-open

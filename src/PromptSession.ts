@@ -75,7 +75,7 @@ export class PromptSession extends EventTarget {
     /**
      * Explicit host replacement with a fresh workspace; keep preserves the current session.
      * Initialization failures retain the previous workspace. Normal in-session numeric
-     * changes use configure(), which supports workspace migration in mathjslab 2.10.
+     * changes use configure(), which supports workspace migration.
      */
     public async replace(numeric: SessionOptions['numeric'], workspace: 'discard' | 'keep'): Promise<void> {
         if (workspace === 'keep') return;

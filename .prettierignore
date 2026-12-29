@@ -18,3 +18,4 @@ playwright-report/
 .npm/
 vendor/
 repo/
+test-results/

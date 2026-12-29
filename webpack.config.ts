@@ -1,5 +1,5 @@
 import { mathjslabAliases, MathJSLabDistributionPlugin } from './script/helper/mathjslab-distribution.mjs';
-import { markdownD3SideEffectsRule, MarkdownNetlistBrowserPlugin, MarkdownRuntimeAssetsPlugin } from './script/helper/markdown-runtime-assets.mjs';
+import { markdownBrowserAliases, MarkdownNetlistBrowserPlugin, MarkdownRuntimeAssetsPlugin } from './script/helper/markdown-runtime-assets.mjs';
 /**
  * webpack.config.ts: Webpack configuration factory.
  */
@@ -11,6 +11,7 @@ import webpack from 'webpack';
 import 'webpack-dev-server';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import MinimizerPlugin from 'minimizer-webpack-plugin';
 import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
 import buildConfig from './build.config.json' with { type: 'json' };
 
@@ -42,12 +43,13 @@ export default (env: any, argv: any): webpack.Configuration[] => {
         {
             name: 'mathjslab-app',
             mode: argv.mode,
+            // Webpack's native minifier corrupts ELK, ABC and Verovio output.
+            optimization: { minimizer: [new MinimizerPlugin({ minify: MinimizerPlugin.terserMinify })] },
             entry: {
                 'mathjslab-app': path.join(__dirname, 'src', 'main.ts'),
             },
             module: {
                 rules: [
-                    markdownD3SideEffectsRule(),
                     { test: /run-tex\.js$/i, resourceQuery: /url/, type: 'asset/resource', generator: { filename: 'tikzjax/run-tex.js' } },
                     {
                         test: /\.ts$/i,
@@ -56,6 +58,7 @@ export default (env: any, argv: any): webpack.Configuration[] => {
                             {
                                 loader: 'ts-loader',
                                 options: {
+                                    compiler: '@typescript/native',
                                     configFile: 'tsconfig.build.json',
                                 },
                             },
@@ -124,7 +127,7 @@ export default (env: any, argv: any): webpack.Configuration[] => {
                 ],
             },
             resolve: {
-                alias: mathjslabAliases,
+                alias: { ...mathjslabAliases, ...markdownBrowserAliases },
                 extensions: ['.ts', '.js'],
                 fallback: {
                     module: false,

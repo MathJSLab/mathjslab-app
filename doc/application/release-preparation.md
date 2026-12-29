@@ -1,5 +1,8 @@
 # Release preparation — 1.24.0
 
+This is a historical release record. For the current handoff, see
+[release preparation for 1.26.0](release-preparation-1.26.0.md).
+
 This minor release integrates resumable prompt execution with the published
 `mathjslab 2.10.0` and `mathjslab-markdown 0.10.0` packages. It includes
 ordered editor execution, retained pause/load, cancellation and diagnostics,
